@@ -4,7 +4,6 @@ import type {
   DefinedTermSet,
   LearningResource,
   Legislation,
-  Question,
   WebSite,
   WithContext,
 } from "schema-dts";
@@ -89,18 +88,10 @@ type LessonSummary = {
   summary: string;
   path: string;
   course: { title: string; path: string };
-  quiz: ReadonlyArray<{ prompt: string; options: ReadonlyArray<{ label: string; correct: boolean }> }>;
 };
 
-/** A lesson with its quiz. The answers are already in the page's loader data, so this gives nothing new away. */
-export function lessonLd({ title, summary, path, course, quiz }: LessonSummary): WithContext<LearningResource> {
-  const questions: Question[] = quiz.map(({ prompt, options }) => ({
-    "@type": "Question",
-    name: prompt,
-    eduQuestionType: "Multiple choice",
-    acceptedAnswer: options.filter((o) => o.correct).map((o) => ({ "@type": "Answer", text: o.label })),
-    suggestedAnswer: options.filter((o) => !o.correct).map((o) => ({ "@type": "Answer", text: o.label })),
-  }));
+/** A lesson in its course. Its quiz is left out: the test page is not indexed and the answers stay off the lesson. */
+export function lessonLd({ title, summary, path, course }: LessonSummary): WithContext<LearningResource> {
   return {
     "@context": context,
     "@type": "LearningResource",
@@ -111,7 +102,6 @@ export function lessonLd({ title, summary, path, course, quiz }: LessonSummary):
     learningResourceType: "lesson",
     isAccessibleForFree: true,
     isPartOf: { "@type": "Course", name: course.title, url: absoluteUrl(course.path) },
-    hasPart: { "@type": "Quiz", name: `Quiz: ${title}`, hasPart: questions },
   };
 }
 

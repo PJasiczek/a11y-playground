@@ -8,9 +8,9 @@ async function press(page: Page, locator: ReturnType<Page["locator"]>, key: stri
   await page.keyboard.press(key);
 }
 
-/** Answers every question of the lesson quiz with its first option, from the keyboard. */
+/** Answers every question of a test page with its first option, from the keyboard. */
 async function answerQuiz(page: Page) {
-  const quiz = page.getByRole("region", { name: "Sprawdź się" });
+  const quiz = page.getByRole("main");
   for (;;) {
     await press(page, quiz.locator("input:not([disabled])").first(), "Space");
     await press(page, quiz.getByRole("button", { name: "Sprawdź" }), "Enter");
@@ -32,9 +32,18 @@ test("the developer path can be completed from the keyboard and survives a reloa
 
   for (let lesson = 1; ; lesson++) {
     await expect(page.getByText(`Lekcja ${String(lesson)} z 8`)).toBeVisible();
-    if (lesson === 1) await answerQuiz(page);
+    if (lesson === 1) {
+      // The lesson has no questions of its own: they are on the test page, without the lesson text.
+      await expect(page.getByRole("main").getByRole("radio")).toHaveCount(0);
+      await press(page, page.getByRole("link", { name: "Przejdź do testu" }), "Enter");
+      await expect(page.getByRole("heading", { level: 1, name: /^Test: / })).toBeFocused();
+      await answerQuiz(page);
+      await press(page, page.getByRole("navigation", { name: "Po teście" }).getByRole("link", { name: "Wróć do lekcji" }), "Enter");
+      await expect(page.getByText("Ostatni wynik:", { exact: false })).toBeVisible();
+    }
     const done = page.getByRole("button", { name: "Lekcja ukończona" });
-    await press(page, done, "Space");
+    // Finishing the test already marked lesson 1 done; the others are marked by hand.
+    if (lesson !== 1) await press(page, done, "Space");
     await expect(done).toHaveAttribute("aria-pressed", "true");
     const next = page.getByRole("navigation", { name: "Lekcje ścieżki" }).getByRole("link", { name: /Następna|Wróć do ścieżki/ });
     const end = (await next.textContent())?.includes("Wróć do ścieżki") ?? false;
@@ -50,9 +59,9 @@ test("the developer path can be completed from the keyboard and survives a reloa
   await expect(page.getByText("ukończono 8 z 8")).toBeVisible();
 });
 
-test("a lesson and its quiz have no axe violations before checking, after checking and on the summary", async ({ page }) => {
-  await page.goto("/sciezki/programista/klawiatura-i-fokus");
-  const quiz = page.getByRole("region", { name: "Sprawdź się" });
+test("a test page has no axe violations before checking, after checking and on the summary", async ({ page }) => {
+  await page.goto("/sciezki/programista/klawiatura-i-fokus/test");
+  const quiz = page.getByRole("main");
   const scan = async () => {
     const { violations } = await new AxeBuilder({ page }).withTags(tags).exclude(brokenExamples).analyze();
     expect(violations).toEqual([]);

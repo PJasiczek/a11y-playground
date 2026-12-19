@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson and test split</title>
+<meta name="claude:search" content="Static UI mocks comparing three ways to move a lesson quiz off the lesson page in a learning-path app, so the lesson text cannot be read while answering. Each variant shows phone-sized screens side by side: end of lesson, the test, and the result.">
+<style>
+:root{color-scheme:dark;
+  --bg:#000;--fg:#fff;--mute:#b5b5b5;--line:#333;
+  /* app tokens, light mode, from src/styles.css */
+  --paper:#fdfbf6;--paper-2:#f6f1e6;--surface:#fffdf9;--ink:#06316b;--ink-2:#184b7f;
+  --rule:#e4dccb;--control:#6e6b82;--accent:#1f4fa3;--good:#1f5e2c;--bad:#8a1538;--grass:#acf0b6;--grass-d:#1f6a33}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:32px;line-height:1.1;margin:0 0 8px}
+h2{font-size:24px;margin:56px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
+p.lede,p.note{color:var(--mute);max-width:70ch;margin:4px 0}
+ul.why{max-width:80ch;padding-left:20px;margin:8px 0 0;color:var(--fg)}
+ul.why li{margin:2px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:20px;align-items:start}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-bottom:6px}
+a{color:#9cc3ff}
+:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+
+/* phone screen in the app's look */
+.s{background:var(--paper);color:var(--ink);border-radius:14px;padding:14px 16px 18px;font-size:14px;line-height:1.5;min-height:520px;display:flex;flex-direction:column;gap:10px}
+.s .crumb{font-size:12px;color:var(--ink-2)}
+.s .crumb u{text-underline-offset:3px}
+.s h3{font-size:21px;line-height:1.15;margin:0;font-weight:800;letter-spacing:-.01em}
+.s h4{font-size:16px;margin:0;font-weight:800}
+.s p{margin:0}
+.s .sub{color:var(--ink-2)}
+.s .fade{color:var(--ink-2);opacity:.55}
+.s .keep{border:1px solid var(--rule);border-left:4px solid var(--grass-d);background:var(--surface);padding:8px 12px}
+.s .card{border:1px solid var(--rule);background:var(--surface);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.s .hr{border-top:2px solid var(--ink);padding-top:8px}
+.s .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:700;align-self:flex-start}
+.s .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--control)}
+.s .lnk{color:var(--accent);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.s .bar{display:flex;gap:5px}
+.s .bar i{flex:1;height:6px;border:1px solid var(--control);background:var(--paper-2)}
+.s .bar i.d{background:var(--ink);border-color:var(--ink)}
+.s .bar i.c{border:2px solid var(--ink);background:var(--surface)}
+.s .q{font-weight:700}
+.s .q small{display:block;font-weight:600;font-size:12px;color:var(--ink-2)}
+.s .opt{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 10px;border:1px solid var(--control);border-radius:6px;background:var(--surface)}
+.s .opt.on{border:2px solid var(--ink)}
+.s .opt b{width:16px;height:16px;border:2px solid var(--ink);border-radius:50%;flex:none}
+.s .opt.on b{background:radial-gradient(var(--ink) 45%,transparent 50%)}
+.s .score{font-size:34px;font-weight:800;line-height:1}
+.s .ok{color:var(--good);font-weight:700}
+.s .ko{color:var(--bad);font-weight:700}
+.s .res li{margin:2px 0}
+.s ol,.s ul{margin:0;padding-left:18px}
+.s .tabs{display:flex;border-bottom:2px solid var(--rule)}
+.s .tabs span{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;font-weight:700;color:var(--ink-2);border-bottom:3px solid transparent;margin-bottom:-2px}
+.s .tabs span.on{color:var(--ink);border-bottom-color:var(--ink)}
+.s .tabs em{font-style:normal;font-size:11px;border:1px solid var(--control);border-radius:999px;padding:0 6px}
+.s .pill{font-size:12px;font-weight:700;border:1px solid var(--grass-d);color:var(--grass-d);border-radius:999px;padding:1px 8px;align-self:flex-start}
+.s .list li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--rule);list-style:none}
+.s .list{padding:0}
+.s .tag{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.s .spacer{flex:1}
+.s .lines span{display:block;height:8px;background:var(--rule);border-radius:4px;margin:6px 0}
+.rec{display:inline-block;font-size:13px;font-weight:700;color:#000;background:#9fe8ad;padding:1px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Lesson and test split</h1>
+<p class="lede">Today the quiz sits at the bottom of <code>/sciezki/$path/$lesson</code>, so the answer is one scroll up. Three ways to move it off the lesson view. Sample lesson: Tester · Test klawiaturą. None of them stops someone opening the lesson in a second tab; the goal is that answering becomes recall, not lookup.</p>
+
+<!-- ================= A ================= -->
+<h2 id="a">A. Test on its own page <span class="rec">recommended</span></h2>
+<p class="note">New route <code>/sciezki/$path/$lesson/test</code>. The lesson ends with a short card that links to it. The test page shows only the questions; the lesson link comes back after the result.</p>
+<div class="row">
+<figure><figcaption>A1 · end of the lesson</figcaption>
+<div class="s">
+  <p class="crumb"><u>Ścieżki</u> / <u>Tester</u> / Lekcja 2 z 6</p>
+  <div class="lines fade"><span></span><span style="width:80%"></span><span></span><span style="width:60%"></span></div>
+  <div class="keep"><h4>Zapamiętaj</h4><ul><li>Każdy element, który działa myszą, osiągniesz Tabem.</li><li>Zawsze widzisz, gdzie jest fokus.</li><li>Z każdego miejsca wyjdziesz klawiaturą.</li></ul></div>
+  <div class="card">
+    <h4>Sprawdź się</h4>
+    <p class="sub">3 pytania na osobnej stronie. Treść lekcji nie będzie widoczna, więc odpowiadasz z pamięci.</p>
+    <span class="btn">Przejdź do testu</span>
+  </div>
+  <div class="spacer"></div>
+  <p class="sub">← Poprzednia · Następna →</p>
+</div></figure>
+
+<figure><figcaption>A2 · test page, only questions</figcaption>
+<div class="s">
+  <p class="crumb"><u>Ścieżki</u> / <u>Tester</u> / <u>Lekcja 2</u> / Test</p>
+  <h3>Test: Test klawiaturą</h3>
+  <div class="bar"><i class="d"></i><i class="c"></i><i></i></div>
+  <p class="q"><small>Pytanie 2 z 3 · jedna odpowiedź</small>Po kilku Tabach fokus znika, a potem pojawia się dalej na stronie. Co najpewniej się dzieje?</p>
+  <div class="opt on"><b></b>Fokus trafia na elementy ukryte wizualnie, ale wciąż osiągalne</div>
+  <div class="opt"><b></b>Przeglądarka ma błąd</div>
+  <div class="opt"><b></b>Tak ma być, to optymalizacja</div>
+  <span class="btn">Sprawdź</span>
+</div></figure>
+
+<figure><figcaption>A3 · result, lesson link returns</figcaption>
+<div class="s">
+  <p class="crumb"><u>Ścieżki</u> / <u>Tester</u> / <u>Lekcja 2</u> / Test</p>
+  <h3>Test: Test klawiaturą</h3>
+  <div class="card"><p class="score">2 z 3</p>
+  <ol class="res"><li><span class="ok">✓ dobrze</span> Pułapka w odtwarzaczu</li><li><span class="ok">✓ dobrze</span> Znikający fokus</li><li><span class="ko">✗ źle</span> Klawisze na przycisku</li></ol></div>
+  <span class="lnk">Wróć do lekcji, żeby powtórzyć</span>
+  <span class="btn ghost">Rozwiąż jeszcze raz</span>
+  <div class="spacer"></div>
+  <span class="btn">Następna lekcja →</span>
+</div></figure>
+</div>
+<ul class="why">
+<li>Smallest change: the existing <code>Quiz</code> moves to a new route file as it is. Lesson page loses the quiz and gains one card.</li>
+<li>Back navigation and a shareable URL work for free. Route change moves focus to the new <code>h1</code>, as everywhere else in the app.</li>
+<li>Test pages get <code>noindex</code>; the lesson keeps its SEO and the <code>lessonLd</code> quiz data can stay on the lesson.</li>
+</ul>
+
+<!-- ================= B ================= -->
+<h2 id="b">B. Two steps on one URL</h2>
+<p class="note">Lesson and test as two steps of the lesson page (<code>?krok=test</code>). Starting the test hides the lesson text in place. Leaving mid-test is allowed, but it restarts the attempt.</p>
+<div class="row">
+<figure><figcaption>B1 · lesson step</figcaption>
+<div class="s">
+  <p class="crumb"><u>Ścieżki</u> / <u>Tester</u> / Lekcja 2 z 6</p>
+  <h3>Test klawiaturą</h3>
+  <div class="tabs" aria-hidden="true"><span class="on">1. Lekcja</span><span>2. Test <em>3 pyt.</em></span></div>
+  <div class="lines fade"><span></span><span style="width:85%"></span><span></span><span style="width:70%"></span><span></span></div>
+  <div class="keep"><h4>Zapamiętaj</h4><ul><li>Zawsze widzisz, gdzie jest fokus.</li></ul></div>
+  <div class="spacer"></div>
+  <span class="btn">Dalej: test</span>
+</div></figure>
+
+<figure><figcaption>B2 · test step, lesson text gone</figcaption>
+<div class="s">
+  <p class="crumb"><u>Ścieżki</u> / <u>Tester</u> / Lekcja 2 z 6</p>
+  <h3>Test klawiaturą</h3>
+  <div class="tabs" aria-hidden="true"><span>1. Lekcja</span><span class="on">2. Test <em>3 pyt.</em></span></div>
+  <div class="bar"><i class="d"></i><i class="c"></i><i></i></div>
+  <p class="q"><small>Pytanie 2 z 3 · jedna odpowiedź</small>Po kilku Tabach fokus znika. Co najpewniej się dzieje?</p>
+  <div class="opt on"><b></b>Fokus trafia na ukryte elementy</div>
+  <div class="opt"><b></b>Przeglądarka ma błąd</div>
+  <span class="btn">Sprawdź</span>
+</div></figure>
+
+<figure><figcaption>B3 · going back mid-test</figcaption>
+<div class="s">
+  <p class="crumb"><u>Ścieżki</u> / <u>Tester</u> / Lekcja 2 z 6</p>
+  <h3>Test klawiaturą</h3>
+  <div class="tabs" aria-hidden="true"><span>1. Lekcja</span><span class="on">2. Test</span></div>
+  <div class="card">
+    <h4>Wrócić do lekcji?</h4>
+    <p class="sub">Test zacznie się od nowa. Odpowiedzi z tego podejścia nie zostaną zapisane.</p>
+    <span class="btn">Wróć do lekcji</span>
+    <span class="btn ghost">Zostań w teście</span>
+  </div>
+</div></figure>
+</div>
+<ul class="why">
+<li>Feels like one lesson with a clear order. The step control is two links (not ARIA tabs), with <code>aria-current="step"</code>.</li>
+<li>Costs more than A: step state in the URL, a confirm dialog, and resetting the quiz on leave. The dialog must trap focus and close on Esc.</li>
+<li>Same peeking is possible by reloading; the reset only makes it a bit more deliberate.</li>
+</ul>
+
+<!-- ================= C ================= -->
+<h2 id="c">C. Test later: start of the next lesson</h2>
+<p class="note">The lesson has no quiz. Its questions open the next lesson as a warm-up ("Powtórka z poprzedniej lekcji"), and the last lesson's quiz sits on the path page as the final check. Recall after a gap is the strongest version pedagogically.</p>
+<div class="row">
+<figure><figcaption>C1 · next lesson opens with a warm-up</figcaption>
+<div class="s">
+  <p class="crumb"><u>Ścieżki</u> / <u>Tester</u> / Lekcja 3 z 6</p>
+  <h3>Czytnik ekranu od zera</h3>
+  <div class="card">
+    <span class="pill">Powtórka</span>
+    <h4>3 pytania z lekcji „Test klawiaturą”</h4>
+    <p class="sub">Najpierw sprawdź, co zostało w pamięci. Potem nowa lekcja.</p>
+    <span class="btn">Zacznij powtórkę</span>
+    <span class="lnk">Pomiń i czytaj lekcję</span>
+  </div>
+  <div class="lines fade"><span></span><span style="width:75%"></span></div>
+</div></figure>
+
+<figure><figcaption>C2 · warm-up replaces the lesson body</figcaption>
+<div class="s">
+  <p class="crumb"><u>Ścieżki</u> / <u>Tester</u> / Lekcja 3 z 6</p>
+  <h3>Powtórka: Test klawiaturą</h3>
+  <div class="bar"><i class="c"></i><i></i><i></i></div>
+  <p class="q"><small>Pytanie 1 z 3 · jedna odpowiedź</small>Tab wchodzi do odtwarzacza wideo i już z niego nie wychodzi. Które kryterium to łamie?</p>
+  <div class="opt on"><b></b><strong>2.1.2</strong>&nbsp;Bez pułapki na klawiaturę</div>
+  <div class="opt"><b></b><strong>2.1.1</strong>&nbsp;Klawiatura</div>
+  <div class="opt"><b></b><strong>2.4.3</strong>&nbsp;Kolejność fokusu</div>
+  <span class="btn">Sprawdź</span>
+</div></figure>
+
+<figure><figcaption>C3 · path page tracks both</figcaption>
+<div class="s">
+  <p class="crumb"><u>Ścieżki</u> / Tester</p>
+  <h3>Tester</h3>
+  <ul class="list">
+    <li><span>01 Co wyłapie automat</span><span class="tag">✓ lekcja · 3/3</span></li>
+    <li><span>02 Test klawiaturą</span><span class="tag">✓ lekcja · 2/3</span></li>
+    <li><span>03 Czytnik ekranu od zera</span><span class="tag">w toku</span></li>
+    <li><span>04 Kontrast i powiększenie</span><span class="tag">–</span></li>
+    <li><span>05 Formularze i komunikaty</span><span class="tag">–</span></li>
+    <li><span>06 Jak opisać błąd</span><span class="tag">–</span></li>
+  </ul>
+  <div class="card"><h4>Test końcowy</h4><p class="sub">Pytania z lekcji 06, po jej ukończeniu.</p><span class="btn ghost">Rozwiąż</span></div>
+</div></figure>
+</div>
+<ul class="why">
+<li>Biggest change in meaning: a quiz belongs to the lesson after it. Someone jumping straight into lesson 3 meets questions about a lesson they never read, so "Pomiń" must be first-class.</li>
+<li>Last lesson needs a special home (path page). Progress model stays keyed by the quiz's own lesson.</li>
+<li>Bold, but it's a bigger product decision than the split you asked for.</li>
+</ul>
+
+<h2 id="compare">Comparison</h2>
+<table>
+<thead><tr><th>Variant</th><th>Code change</th><th>Peeking friction</th><th>Risk</th></tr></thead>
+<tbody>
+<tr><td>A. Own page</td><td>New route, move <code>Quiz</code>, one card</td><td>Separate page, back link only after result</td><td>Low</td></tr>
+<tr><td>B. Two steps</td><td>Step state, dialog, reset on leave</td><td>Leaving restarts the attempt</td><td>Medium: dialog focus handling</td></tr>
+<tr><td>C. Next lesson</td><td>Quiz moves between lessons, path page block</td><td>Time gap plus separate view</td><td>Changes how paths read</td></tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>

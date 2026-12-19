@@ -40,6 +40,7 @@ import { Route as PrawoActIndexRouteImport } from './routes/prawo/$act/index'
 import { Route as PrawoActUnitRouteImport } from './routes/prawo/$act/$unit'
 import { Route as SciezkiPathIndexRouteImport } from './routes/sciezki/$path/index'
 import { Route as SciezkiPathLessonRouteImport } from './routes/sciezki/$path/$lesson'
+import { Route as SciezkiPathLessonTestRouteImport } from './routes/sciezki/$path/$lesson_.test'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -196,6 +197,11 @@ const SciezkiPathLessonRoute = SciezkiPathLessonRouteImport.update({
   path: '/sciezki/$path/$lesson',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SciezkiPathLessonTestRoute = SciezkiPathLessonTestRouteImport.update({
+  id: '/sciezki/$path/$lesson_/test',
+  path: '/sciezki/$path/$lesson/test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -229,6 +235,7 @@ export interface FileRoutesByFullPath {
   '/praktyka/wzorce/': typeof PraktykaWzorceIndexRoute
   '/prawo/$act/': typeof PrawoActIndexRoute
   '/sciezki/$path/': typeof SciezkiPathIndexRoute
+  '/sciezki/$path/$lesson/test': typeof SciezkiPathLessonTestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -262,6 +269,7 @@ export interface FileRoutesByTo {
   '/praktyka/wzorce': typeof PraktykaWzorceIndexRoute
   '/prawo/$act': typeof PrawoActIndexRoute
   '/sciezki/$path': typeof SciezkiPathIndexRoute
+  '/sciezki/$path/$lesson/test': typeof SciezkiPathLessonTestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -296,6 +304,7 @@ export interface FileRoutesById {
   '/praktyka/wzorce/': typeof PraktykaWzorceIndexRoute
   '/prawo/$act/': typeof PrawoActIndexRoute
   '/sciezki/$path/': typeof SciezkiPathIndexRoute
+  '/sciezki/$path/$lesson_/test': typeof SciezkiPathLessonTestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -331,6 +340,7 @@ export interface FileRouteTypes {
     | '/praktyka/wzorce/'
     | '/prawo/$act/'
     | '/sciezki/$path/'
+    | '/sciezki/$path/$lesson/test'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -364,6 +374,7 @@ export interface FileRouteTypes {
     | '/praktyka/wzorce'
     | '/prawo/$act'
     | '/sciezki/$path'
+    | '/sciezki/$path/$lesson/test'
   id:
     | '__root__'
     | '/'
@@ -397,6 +408,7 @@ export interface FileRouteTypes {
     | '/praktyka/wzorce/'
     | '/prawo/$act/'
     | '/sciezki/$path/'
+    | '/sciezki/$path/$lesson_/test'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -431,6 +443,7 @@ export interface RootRouteChildren {
   PraktykaWzorceIndexRoute: typeof PraktykaWzorceIndexRoute
   PrawoActIndexRoute: typeof PrawoActIndexRoute
   SciezkiPathIndexRoute: typeof SciezkiPathIndexRoute
+  SciezkiPathLessonTestRoute: typeof SciezkiPathLessonTestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -652,6 +665,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SciezkiPathLessonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sciezki/$path/$lesson_/test': {
+      id: '/sciezki/$path/$lesson_/test'
+      path: '/sciezki/$path/$lesson/test'
+      fullPath: '/sciezki/$path/$lesson/test'
+      preLoaderRoute: typeof SciezkiPathLessonTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -687,6 +707,7 @@ const rootRouteChildren: RootRouteChildren = {
   PraktykaWzorceIndexRoute: PraktykaWzorceIndexRoute,
   PrawoActIndexRoute: PrawoActIndexRoute,
   SciezkiPathIndexRoute: SciezkiPathIndexRoute,
+  SciezkiPathLessonTestRoute: SciezkiPathLessonTestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

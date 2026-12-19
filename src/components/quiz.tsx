@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { QuizQuestion } from "~/content/paths";
 import { countOf } from "~/lib/plural";
 import { isRight, type OptionOutcome, optionOutcomes } from "~/lib/quiz";
@@ -17,14 +17,25 @@ const feedback = {
 const noop = () => () => undefined;
 
 /**
- * The quiz at the end of a lesson, one question at a time (variant 4C of the paths mocks).
+ * A lesson's quiz, one question at a time (variant 4C of the paths mocks). It lives on the
+ * lesson's own test page, under that page's h1, so the lesson text is not on screen while
+ * answering (variant A of the lesson and test split mocks). `afterSummary` goes under the
+ * result, for the links out of the test.
  * "Sprawdź" shows an explanation under every option and turns into "Następne pytanie"; the
  * verdict goes to a polite live region while focus stays on the button. Focus moves only when
  * the question under it is replaced: to the next question's legend, then to the summary. The
- * attempt is stored when the summary appears. Without JavaScript the first question shows
+ * attempt is stored when the summary appears, and finishing the test marks the lesson done. Without JavaScript the first question shows
  * without its button.
  */
-export function Quiz({ lessonKey, questions }: { lessonKey: LessonKey; questions: readonly QuizQuestion[] }) {
+export function Quiz({
+  lessonKey,
+  questions,
+  afterSummary,
+}: {
+  lessonKey: LessonKey;
+  questions: readonly QuizQuestion[];
+  afterSummary?: ReactNode;
+}) {
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const lastAttempt = useProgress().progress.quizzes[lessonKey];
   const [step, setStep] = useState(0);
@@ -83,6 +94,8 @@ export function Quiz({ lessonKey, questions }: { lessonKey: LessonKey; questions
       score,
       total,
     });
+    // Leave a lesson that is already done alone, so its date stays the first time it was done.
+    if (!progressStore().get().progress.lessons[lessonKey]) progressStore().setLessonDone(lessonKey, true);
     setPhase("summary");
     setMessage(`Wynik: ${String(score)} z ${String(total)}.`);
   }
@@ -96,18 +109,15 @@ export function Quiz({ lessonKey, questions }: { lessonKey: LessonKey; questions
   }
 
   return (
-    <section aria-labelledby="quiz-title" className="mt-10 border-t-2 border-ink pt-4">
-      <h2 id="quiz-title" className="text-xl font-bold tracking-tight">
-        Sprawdź się
-      </h2>
-      <p className="mt-1 text-ink-2">
+    <div className="mt-2">
+      <p className="text-ink-2">
         {`${countOf(total, ["pytanie", "pytania", "pytań"])}, jedno po drugim. Wynik zapisuje się w tej przeglądarce.`}
         {lastAttempt && phase !== "summary" ? ` Ostatni wynik: ${String(lastAttempt.score)} z ${String(lastAttempt.total)}.` : ""}
       </p>
 
       {phase === "summary" ? (
         <div className="mt-4 border border-t-4 border-rule border-t-ink bg-surface px-5 py-4">
-          <h3
+          <h2
             ref={(el) => {
               focusTarget.current = el;
             }}
@@ -116,7 +126,7 @@ export function Quiz({ lessonKey, questions }: { lessonKey: LessonKey; questions
           >
             <span className="sr-only">Wynik: </span>
             {String(score)} z {String(total)}
-          </h3>
+          </h2>
           <ol className="mt-3 grid gap-1">
             {questions.map((q, i) => (
               <li key={q.id}>
@@ -128,6 +138,7 @@ export function Quiz({ lessonKey, questions }: { lessonKey: LessonKey; questions
               </li>
             ))}
           </ol>
+          <p className="mt-3 text-ink-2">Lekcja jest oznaczona jako ukończona.</p>
           <button
             type="button"
             onClick={restart}
@@ -135,6 +146,7 @@ export function Quiz({ lessonKey, questions }: { lessonKey: LessonKey; questions
           >
             Rozwiąż jeszcze raz
           </button>
+          {afterSummary}
         </div>
       ) : question ? (
         <>
@@ -247,6 +259,6 @@ export function Quiz({ lessonKey, questions }: { lessonKey: LessonKey; questions
       <p aria-live="polite" aria-atomic="true" className="sr-only">
         {message}
       </p>
-    </section>
+    </div>
   );
 }
