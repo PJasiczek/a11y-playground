@@ -39,7 +39,7 @@ export function socialImageForPath(path: string): SocialImage {
   const key = criterionCards.get(clean) ?? (section && Object.hasOwn(socialSections, section) ? section : "home");
   const card = socialCards.find((entry) => entry.key === key) ?? socialCards[0];
   return {
-    path: `/social/${key}-v1.png`,
+    path: `/social/${key}-v2.png`,
     alt: `${card?.label ?? "DOSTĘPNOŚĆ CYFROWA"}: ${card?.title ?? siteName}. Pastelowy plac zabaw.`,
     width: 1200,
     height: 630,
@@ -48,5 +48,5 @@ export function socialImageForPath(path: string): SocialImage {
 }
 
 export function twitterImagePath(image: SocialImage) {
-  return image.path.startsWith("/social/") ? image.path.replace(/-v1\.png$/, "-x-v1.png") : image.path;
+  return image.path.startsWith("/social/") ? image.path.replace(/-v2\.png$/, "-x-v2.png") : image.path;
 }

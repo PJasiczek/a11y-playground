@@ -64,7 +64,7 @@ test("the sitemap lists exactly the indexed pages, each with its own canonical, 
     expect(response.headers()["content-type"], url).toContain("image/png");
     const png = await response.body();
     expect(png.readUInt32BE(16), url).toBe(1200);
-    expect(png.readUInt32BE(20), url).toBe(url.includes("-x-v1") ? 600 : 630);
+    expect(png.readUInt32BE(20), url).toBe(url.includes("-x-v2") ? 600 : 630);
   }
 });
 
