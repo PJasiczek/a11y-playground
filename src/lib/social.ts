@@ -1,4 +1,5 @@
 import { criteria } from "../content/wcag.gen.ts";
+import { siteName } from "./site.ts";
 
 export type SocialImage = {
   path: string;
@@ -39,7 +40,7 @@ export function socialImageForPath(path: string): SocialImage {
   const card = socialCards.find((entry) => entry.key === key) ?? socialCards[0];
   return {
     path: `/social/${key}-v1.png`,
-    alt: `${card?.label ?? "DOSTĘPNOŚĆ CYFROWA"}: ${card?.title ?? "a11y playground"}. Pastelowy plac zabaw.`,
+    alt: `${card?.label ?? "DOSTĘPNOŚĆ CYFROWA"}: ${card?.title ?? siteName}. Pastelowy plac zabaw.`,
     width: 1200,
     height: 630,
     type: "image/png",

@@ -97,9 +97,9 @@ export function Wordmark() {
       <BrandMark />
       <span aria-hidden="true" className="flex flex-col leading-[0.95]">
         <span>a11y</span>
-        <span>playground</span>
+        <span>playgrounds</span>
       </span>
-      <span className="sr-only">a11y playground</span>
+      <span className="sr-only">a11y playgrounds</span>
     </>
   );
 }

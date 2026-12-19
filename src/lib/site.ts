@@ -4,4 +4,4 @@
  */
 export const siteUrl = "https://www.a11y-playgrounds.site";
 
-export const siteName = "a11y playground";
+export const siteName = "a11y playgrounds";

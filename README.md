@@ -2,7 +2,7 @@
 
 <img src="public/favicon.svg" width="64" height="64" alt="">
 
-# a11y playground
+# a11y playgrounds
 
 **Learn digital accessibility in Polish, from WCAG criteria to working code and legal requirements.**
 
@@ -16,7 +16,7 @@
 
 ## Overview
 
-a11y playground helps developers, designers, content authors and testers build more accessible digital products. It connects WCAG explanations, interactive examples and Polish and EU accessibility requirements in one place.
+a11y playgrounds helps developers, designers, content authors and testers build more accessible digital products. It connects WCAG explanations, interactive examples and Polish and EU accessibility requirements in one place.
 
 The application is in Polish; the project documentation is in English. Learning progress and self-check notes stay in the browser, with no account required.
 

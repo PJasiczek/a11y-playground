@@ -1,6 +1,7 @@
 import { mkdir, readFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 import { socialCards } from "../src/lib/social.ts";
+import { siteName } from "../src/lib/site.ts";
 
 // Offline export using the project's Playwright renderer; no network or image service needed.
 const dir = "public/social";
@@ -21,7 +22,7 @@ try {
       header{display:flex;gap:20px;align-items:center;font-size:30px;font-weight:800} .bars{display:flex;gap:6px}.bars i{width:15px;height:42px;border-radius:9px;background:linear-gradient(#ffffff90,transparent 60%),var(--bar);box-shadow:inset 0 -3px 3px #06316b18}
       .label{font-size:23px;font-weight:700;margin-top:44px;letter-spacing:1px}h1{font-size:68px;line-height:1.1;letter-spacing:-2px;width:580px;margin:24px 0;position:relative;z-index:1}
       .lede{font-size:26px;margin:0;position:absolute;left:64px;top:440px}img{position:absolute;left:665px;top:155px;width:490px;height:390px;object-fit:contain}footer{position:absolute;left:64px;bottom:50px;font-size:22px}
-      </style><main><div class="glow"></div><header><span class="bars">${["#a8dffc", "#acf0b6", "#d0b9fa", "#ffd2aa"].map((c) => `<i style="--bar:${c}"></i>`).join("")}</span>a11y playground</header><div class="label">${escape(card.label)}</div><h1>${escape(card.title)}</h1><p class="lede">Poznaj WCAG. Sprawdź w praktyce.</p><img alt="" src="data:image/png;base64,${scene}"><footer>WCAG po polsku · wiedza i praktyka</footer></main>`);
+      </style><main><div class="glow"></div><header><span class="bars">${["#a8dffc", "#acf0b6", "#d0b9fa", "#ffd2aa"].map((c) => `<i style="--bar:${c}"></i>`).join("")}</span>${siteName}</header><div class="label">${escape(card.label)}</div><h1>${escape(card.title)}</h1><p class="lede">Poznaj WCAG. Sprawdź w praktyce.</p><img alt="" src="data:image/png;base64,${scene}"><footer>WCAG po polsku · wiedza i praktyka</footer></main>`);
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all([...document.images].map((image) => image.decode()));

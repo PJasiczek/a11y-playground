@@ -33,7 +33,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="mx-auto mt-4 flex max-w-280 flex-wrap items-center gap-x-6 gap-y-1 border-t border-rule px-4 pt-3 pb-20 text-ink-2 sm:px-7">
-        <p className="mr-auto py-2.5">© {year} a11y playground. Wspólnie tworzymy dostępny internet.</p>
+        <p className="mr-auto py-2.5">© {year} a11y playgrounds. Wspólnie tworzymy dostępny internet.</p>
         <ul className="flex flex-wrap gap-x-5 text-ink">
           <li>
             <Link to="/prywatnosc" className={link}>

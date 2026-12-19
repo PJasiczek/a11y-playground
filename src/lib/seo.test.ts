@@ -18,7 +18,7 @@ test("absoluteUrl drops the trailing slash except on the home page", () => {
 test("a noindex page has no canonical link", () => {
   const indexed = pageHead({ title: "Kryteria", description: "Opis.", path: "/kryteria" });
   expect(indexed.links).toEqual([{ rel: "canonical", href: `${siteUrl}/kryteria` }]);
-  expect(indexed.meta).toContainEqual({ title: "Kryteria · a11y playground" });
+  expect(indexed.meta).toContainEqual({ title: "Kryteria · a11y playgrounds" });
 
   const hidden = pageHead({ title: "Szukaj", description: "Opis.", path: "/szukaj", noindex: true });
   expect(hidden.links).toEqual([]);

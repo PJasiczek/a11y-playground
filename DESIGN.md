@@ -1,4 +1,4 @@
-# a11y playground - design contract
+# a11y playgrounds - design contract
 
 ## Visual authority
 
