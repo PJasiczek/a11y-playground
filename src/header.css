@@ -1,12 +1,6 @@
 /* Shared brand and navigation, matched to 01_naglowek_nawigacja.png. */
-.brand-bars { display:inline-flex; align-items:flex-end; gap:.16em; flex-shrink:0; }
-.brand-bars .brand-bar { position:relative; display:block; width:.43em; height:94%; border-radius:999px; overflow:hidden; box-shadow:inset 1px 1px 1px rgb(255 255 255 / .6); }
-.brand-bars .brand-bar::after { content:""; position:absolute; inset:44% -25% -5%; transform:rotate(-15deg); border-radius:50% 30% 0 0; background:rgb(0 47 132 / .12); }
-.brand-bars .brand-mint { height:100%; }
-.brand-bars .brand-cyan { background:linear-gradient(#5edcfa,#00abe8); }
-.brand-bars .brand-mint { background:linear-gradient(#74e9bd,#26c886); }
-.brand-bars .brand-violet { background:linear-gradient(#f6a5f1 0%,#bd66eb 50%,#8d43dc 100%); }
-.brand-bars .brand-orange { background:linear-gradient(#ffb44c,#ff911c); }
+.brand-bars { display:inline-flex; flex-shrink:0; }
+.brand-bars svg { height:100%; width:auto; overflow:visible; }
 .site-header { --header-ring:light-dark(#bed8ef,#6088b6); background:color-mix(in oklab,var(--paper) 85%,var(--surface)); }
 .site-header > div { max-width:1200px; padding-block:2rem 1.5rem; }
 .site-header .site-brand { gap:.6rem; font-size:1rem; }

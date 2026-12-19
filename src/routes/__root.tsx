@@ -25,8 +25,8 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: stylesUrl },
-      // The four bars of the logo on a sand tile (src/components/kinds.tsx, BrandMark).
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=pastel-2" },
+      // The logo bars on a sand tile, written by scripts/generate-logo.ts from src/lib/brand-mark.ts.
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=bars-3" },
     ],
   }),
   component: RootDocument,

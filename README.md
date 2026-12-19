@@ -116,6 +116,7 @@ Generated source updates should be reviewed before shipping. Polish normative WC
 | `pnpm build` | Import Notion content and build the production app into `.output/`. |
 | `pnpm preview` | Serve the production build locally. |
 | `pnpm generate:social` | Export versioned Open Graph, X and square PNG artwork using installed Chromium. |
+| `pnpm generate:logo` | Write `public/favicon.svg`, `public/logo.svg` and a 2048 px `public/logo.png` from the brand mark in `src/lib/brand-mark.ts`. |
 | `pnpm lint` | Run ESLint, including accessibility rules, and TypeScript checks. |
 | `pnpm test` | Run Vitest, then Playwright against a production build. |
 | `pnpm import:notion` | Refresh local content from Notion. |
@@ -154,7 +155,7 @@ See the [accessibility checklist](docs/accessibility.md) and [design system](DES
 
 ```text
 content/             Imported Markdown, versioned quizzes and demo HTML
-scripts/             Notion, WCAG and legal import utilities
+scripts/             Notion, WCAG and legal imports; logo and share image exporters
 src/
   components/        Shared UI, learning tools and sandboxed frames
   content/           Parsers, validation, generated data and server functions
@@ -166,7 +167,7 @@ src/
   home.css           Home-page layout and illustration styles
   header.css         Brand and responsive navigation styles
 e2e/                 Browser tests
-public/              Favicon and illustration assets
+public/              Favicon, logo, share images and illustrations
 docs/                Guides, design history and screenshots
 ```
 

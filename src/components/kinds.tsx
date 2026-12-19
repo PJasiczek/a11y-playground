@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useId } from "react";
+import { brandMarkSvg } from "~/lib/brand-mark";
 
 /**
  * The seven kinds of content (DESIGN.md, "The seven kinds"). Each has a name, a home route, an
@@ -73,18 +74,13 @@ export function KindIcon({ kind, className = "size-5" }: { kind: Kind; className
 }
 
 /**
- * The reference logo: four glossy cyan, mint, violet and orange bars. They ring once
- * when the wordmark is hovered (src/styles.css). The same bars draw public/favicon.svg.
+ * The logo's bars (src/lib/brand-mark.ts). They ring once, one after another, when the wordmark
+ * is hovered (src/styles.css). Size it by height; the width follows.
  */
 export function BrandMark({ className = "h-7" }: { className?: string }) {
-  return (
-    <span aria-hidden="true" className={`xylo-mark brand-bars ${className}`}>
-      <span className="brand-bar brand-cyan" />
-      <span className="brand-bar brand-mint" />
-      <span className="brand-bar brand-violet" />
-      <span className="brand-bar brand-orange" />
-    </span>
-  );
+  // Gradient ids must be unique per copy, and useId's punctuation is not safe inside url(#…).
+  const prefix = `mark${useId().replace(/[^\w-]/g, "")}`;
+  return <span aria-hidden="true" className={`xylo-mark brand-bars ${className}`} dangerouslySetInnerHTML={{ __html: brandMarkSvg(prefix) }} />;
 }
 
 /**

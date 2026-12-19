@@ -80,7 +80,7 @@ Home cards use richer 18-42% tinted washes and categories 28-48%. Icon discs use
 
 ## Header and brand reference amendment
 
-The supplied header crop and favicon crop now govern the shared brand. Four rounded glossy bars (cyan, mint, violet with pink highlight, orange) are used in the wordmark and cream favicon tile. The mark is vector/CSS, not a raster screenshot. The desktop menu uses evenly spaced navy links, a 3px yellow active underline and pale blue rings on search, calm and theme pills. Calm uses a cloud icon. Focus remains a strong 3px outline; pressed preference buttons retain aria-pressed and a visible fill/ring state. The phone dock remains available and the header wraps on tablets.
+The brand mark is five rounded shapes: cyan, mint, a bar that turns from pink to violet below a curved edge, a short violet capsule tilted across its right side, and orange. It is one SVG in `src/lib/brand-mark.ts`, used by the wordmark, the cream favicon tile and `public/logo.svg`/`logo.png`; never a raster screenshot. The desktop menu uses evenly spaced navy links, a 3px yellow active underline and pale blue rings on search, calm and theme pills. Calm uses a cloud icon. Focus remains a strong 3px outline; pressed preference buttons retain aria-pressed and a visible fill/ring state. The phone dock remains available and the header wraps on tablets.
 
 The home headline uses the requested light pastel lavender, sky, mint, peach and orange gradient. A narrow navy halo around the letter shapes provides separation from the cream background; dark mode uses a matching dark halo. Calm and forced colours use a solid readable foreground. Do not revert the fill to the previous dark teal/brown gradient.
 
