@@ -28,7 +28,7 @@ To set up publishing on a new deploy:
 ```markdown
 ---
 title: Polityka prywatności
-description: Jakie dane zbiera a11y playground, po co, i jak wycofać zgodę na statystyki odwiedzin.
+description: Jakie dane zbiera a11y playgrounds, po co, i jak wycofać zgodę na statystyki odwiedzin.
 updated: 2026-10-17   # shown as "Ostatnia zmiana"; change it with the text
 ---
 

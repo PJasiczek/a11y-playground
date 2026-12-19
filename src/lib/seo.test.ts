@@ -18,7 +18,7 @@ test("absoluteUrl drops the trailing slash except on the home page", () => {
 test("a noindex page has no canonical link", () => {
   const indexed = pageHead({ title: "Kryteria", description: "Opis.", path: "/kryteria" });
   expect(indexed.links).toEqual([{ rel: "canonical", href: `${siteUrl}/kryteria` }]);
-  expect(indexed.meta).toContainEqual({ title: "Kryteria · a11y playground" });
+  expect(indexed.meta).toContainEqual({ title: "Kryteria · a11y playgrounds" });
 
   const hidden = pageHead({ title: "Szukaj", description: "Opis.", path: "/szukaj", noindex: true });
   expect(hidden.links).toEqual([]);
@@ -38,11 +38,11 @@ test("JSON-LD cannot close its script element", () => {
 
 test("social cards use a criterion-specific image and a dedicated X composition", () => {
   const { meta } = pageHead({ title: "Kontrast", description: "Opis.", path: "/kryteria/1.4.3" });
-  expect(meta).toContainEqual({ property: "og:image", content: `${siteUrl}/social/criterion-1.4.3-v1.png` });
-  expect(meta).toContainEqual({ name: "twitter:image", content: `${siteUrl}/social/criterion-1.4.3-x-v1.png` });
+  expect(meta).toContainEqual({ property: "og:image", content: `${siteUrl}/social/criterion-1.4.3-v2.png` });
+  expect(meta).toContainEqual({ name: "twitter:image", content: `${siteUrl}/social/criterion-1.4.3-x-v2.png` });
   expect(meta).toContainEqual({ name: "twitter:card", content: "summary_large_image" });
   expect(meta).toContainEqual({ property: "og:image:width", content: "1200" });
   expect(socialImageForPath("/kryteria/1.4.3/?wersja=2.2")).toEqual(socialImageForPath("/kryteria/1.4.3"));
-  expect(socialImageForPath("/kontakt").path).toBe("/social/home-v1.png");
-  expect(socialImageForPath("/sciezki/autor-tresci").path).toBe("/social/sciezki-v1.png");
+  expect(socialImageForPath("/kontakt").path).toBe("/social/home-v2.png");
+  expect(socialImageForPath("/sciezki/autor-tresci").path).toBe("/social/sciezki-v2.png");
 });
