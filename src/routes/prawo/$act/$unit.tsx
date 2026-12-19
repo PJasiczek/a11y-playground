@@ -168,7 +168,7 @@ function ArticlePage() {
                       <Link
                         to="/kryteria/$criterionId"
                         params={{ criterionId: c.criterion }}
-                        className="grid min-h-11 grid-cols-[4.5rem_1fr_auto] items-center gap-x-3 px-1 py-2 hover:bg-surface"
+                        className="grid min-h-11 grid-cols-[4.5rem_1fr] items-center gap-x-3 px-1 py-2 hover:bg-surface sm:grid-cols-[4.5rem_1fr_auto]"
                       >
                         <span className="font-bold">{c.criterion}</span>
                         <span>
@@ -180,7 +180,8 @@ function ArticlePage() {
                           ) : null}
                           {c.note && notes.length === 0 ? <span className="mt-0.5 block text-sm text-ink-2">{c.note}</span> : null}
                         </span>
-                        <span className="flex items-center gap-2">
+                        {/* Below sm the badges drop under the name, so a long name keeps its width on a phone. */}
+                        <span className="col-start-2 flex items-center gap-2 sm:col-start-auto">
                           <StrengthLabel strength={c.strength} />
                           <LevelBadge level={c.level} />
                         </span>

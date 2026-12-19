@@ -519,6 +519,8 @@
     }
     & .p-clip {
       display: block;
+      /* A flex item keeps its nowrap width unless allowed to shrink, which would widen the card. */
+      min-width: 0;
       max-width: 100%;
       overflow: hidden;
       white-space: nowrap;

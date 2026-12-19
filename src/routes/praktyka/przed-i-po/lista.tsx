@@ -109,7 +109,8 @@ function ProblemListPage() {
         {status}
       </p>
 
-      <div className="mt-2 overflow-x-auto">
+      {/* Relative, so sr-only text in the table is clipped by the scroll box instead of widening the page. */}
+      <div className="relative mt-2 overflow-x-auto">
         <table className="w-full border-collapse text-[0.9375rem]">
           <thead>
             <tr className="border-b-2 border-ink text-left">

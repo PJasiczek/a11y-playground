@@ -160,7 +160,8 @@ export function AriaTable({ rows, values, changed }: { rows: AriaRowData[]; valu
         ARIA w tym wzorcu
       </h2>
       {rows.length > 0 ? (
-        <div className="mt-2 overflow-x-auto">
+        <div className="relative mt-2 overflow-x-auto">
+          {/* Relative, so sr-only text in the table is clipped by the scroll box instead of widening the page. */}
           <table className="w-full border-collapse bg-surface text-[0.9375rem]">
             <caption className="sr-only">Atrybuty i ich bieżące wartości</caption>
             <thead>

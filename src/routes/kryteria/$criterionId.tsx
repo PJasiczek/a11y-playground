@@ -199,7 +199,8 @@ function CriterionPage() {
     // Variant A of the legal mocks: one row per situation, the reason in words when nothing applies.
     prawo: (
       <>
-        <div className="overflow-x-auto">
+        {/* Relative, so sr-only text in the table is clipped by the scroll box instead of widening the page. */}
+        <div className="relative overflow-x-auto">
           <table className="w-full border-collapse text-[0.9375rem]">
             <caption className="sr-only">Kto musi spełnić kryterium {criterion.id}</caption>
             <thead>
@@ -327,7 +328,7 @@ function CriterionPage() {
         {content?.enhances ? <EnhancesStrip criterion={criterion} enhances={content.enhances} /> : null}
       </div>
 
-      <div className="grid gap-10 pt-8 lg:grid-cols-[1fr_13rem] lg:gap-12">
+      <div className="grid grid-cols-1 gap-10 pt-8 lg:grid-cols-[1fr_13rem] lg:gap-12">
         {/* The pocket: contents in reach while reading, sticky from 1024px up. */}
         <nav aria-labelledby="toc-title" className="self-start rounded-lg bg-surface p-4 shadow-[0_1px_0_var(--rule)] lg:sticky lg:top-4 lg:order-2">
           <h2 id="toc-title" className="mb-1 text-[0.9375rem] font-extrabold">

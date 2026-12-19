@@ -85,7 +85,8 @@ function ObligationsPage() {
         <summary className="flex min-h-11 cursor-pointer items-center px-4 font-semibold">
           Pełna tabela: przepis i kryterium ({rows.length})
         </summary>
-        <div className="overflow-x-auto px-4 pb-4">
+        {/* Relative, so sr-only text in the table is clipped by the scroll box instead of widening the page. */}
+        <div className="relative overflow-x-auto px-4 pb-4">
           <table className="w-full border-collapse text-[0.9375rem]">
             <caption className="py-2 text-left text-ink-2">Kryteria WCAG w sytuacji: {picked.label.toLowerCase()}</caption>
             <thead>

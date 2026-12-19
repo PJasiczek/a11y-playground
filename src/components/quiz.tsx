@@ -146,7 +146,7 @@ export function Quiz({ lessonKey, questions }: { lessonKey: LessonKey; questions
               />
             ))}
           </ol>
-          <fieldset key={question.id} className="mt-4">
+          <fieldset key={question.id} className="mt-4 min-w-0">
             <legend
               ref={(el) => {
                 focusTarget.current = el;
