@@ -53,27 +53,41 @@ export const getPathPage = createServerFn({ method: "GET" })
     };
   });
 
+const lessonParams = type({ path: "string", lesson: "string" });
+
+/** A lesson, its place in the path and its neighbours, or null when the path or the lesson does not exist. */
+function findLesson(data: typeof lessonParams.infer) {
+  const path = learningPaths.get(data.path);
+  const index = path?.lessons.findIndex((lesson) => lesson.slug === data.lesson) ?? -1;
+  const lesson = path?.lessons[index];
+  if (!path || !lesson) return null;
+  const neighbour = (i: number) => {
+    const other = path.lessons[i];
+    return other ? { slug: other.slug, title: other.title } : null;
+  };
+  return {
+    path: { slug: path.slug, title: path.title, lessonCount: path.lessons.length },
+    number: index + 1,
+    previous: neighbour(index - 1),
+    next: neighbour(index + 1),
+    lesson,
+  };
+}
+
 /**
  * One lesson with what it points at resolved to names, its place in the path and its
- * neighbours, or null when the path or the lesson does not exist.
+ * neighbours, or null when the path or the lesson does not exist. The quiz stays out: only its
+ * length is sent, so the answers are not in the lesson page.
  */
 export const getLessonPage = createServerFn({ method: "GET" })
-  .validator(type({ path: "string", lesson: "string" }))
+  .validator(lessonParams)
   .handler(({ data }) => {
-    const path = learningPaths.get(data.path);
-    const index = path?.lessons.findIndex((lesson) => lesson.slug === data.lesson) ?? -1;
-    const lesson = path?.lessons[index];
-    if (!path || !lesson) return null;
-    const neighbour = (i: number) => {
-      const other = path.lessons[i];
-      return other ? { slug: other.slug, title: other.title } : null;
-    };
+    const found = findLesson(data);
+    if (!found) return null;
+    const { quiz, ...lesson } = found.lesson;
     return {
-      path: { slug: path.slug, title: path.title, lessonCount: path.lessons.length },
-      number: index + 1,
-      previous: neighbour(index - 1),
-      next: neighbour(index + 1),
-      lesson,
+      ...found,
+      lesson: { ...lesson, questions: quiz.length },
       terms: termsOf(lesson.terms),
       criteria: lesson.criteria.map((id) => ({ id, name: findCriterion(id)?.name ?? "" })),
       examples: lesson.examples.map((slug) => ({ slug, title: examples.get(slug)?.title ?? slug })),
@@ -83,4 +97,14 @@ export const getLessonPage = createServerFn({ method: "GET" })
         return { id, label: unit?.label ?? id, title: content?.articles[id]?.title ?? "", act: content?.short ?? "" };
       }),
     };
+  });
+
+/** The quiz of one lesson with the lesson's place in the path, or null when it does not exist. */
+export const getLessonTest = createServerFn({ method: "GET" })
+  .validator(lessonParams)
+  .handler(({ data }) => {
+    const found = findLesson(data);
+    if (!found) return null;
+    const { path, number, next, lesson } = found;
+    return { path, number, next, lesson: { slug: lesson.slug, title: lesson.title }, quiz: lesson.quiz };
   });

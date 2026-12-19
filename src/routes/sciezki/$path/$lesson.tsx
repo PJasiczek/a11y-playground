@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ProvisionLink } from "~/components/legal";
-import { Quiz } from "~/components/quiz";
 import { TermTips } from "~/components/term-tips";
+import { countOf } from "~/lib/plural";
 import { getLessonPage } from "~/content/paths.functions";
 import { type LessonKey, progressStore, useProgress } from "~/progress/store";
 import { pageHead } from "~/lib/seo";
@@ -25,7 +25,6 @@ export const Route = createFileRoute("/sciezki/$path/$lesson")({
               summary: loaderData.lesson.summary,
               path: match.pathname,
               course: { title: loaderData.path.title, path: `/sciezki/${loaderData.path.slug}` },
-              quiz: loaderData.lesson.quiz,
             }),
             breadcrumbLd([
               { name: "Ścieżki", path: "/sciezki" },
@@ -40,12 +39,17 @@ export const Route = createFileRoute("/sciezki/$path/$lesson")({
 
 const chip = "inline-flex min-h-11 items-center rounded border border-control bg-surface px-3 hover:border-ink";
 
-/** One lesson in one column: text, what to remember, material, quiz, done and next (variant 3A of the paths mocks). */
+/**
+ * One lesson in one column: text, what to remember, material, a link to the test, done and next
+ * (variant 3A of the paths mocks). The quiz itself is on /test, so its answers cannot be looked
+ * up on the same screen (variant A of the lesson and test split mocks).
+ */
 function LessonPage() {
   const { path, number, previous, next, lesson, terms, criteria, examples, law } = Route.useLoaderData();
   const key: LessonKey = `${path.slug}/${lesson.slug}`;
   const { progress } = useProgress();
   const done = progress.lessons[key] !== undefined;
+  const lastAttempt = progress.quizzes[key];
 
   return (
     <article>
@@ -158,7 +162,22 @@ function LessonPage() {
         </section>
       ) : null}
 
-      <Quiz key={key} lessonKey={key} questions={lesson.quiz} />
+      <section aria-labelledby="test-title" className="mt-10 border-t-2 border-ink pt-4">
+        <h2 id="test-title" className="text-xl font-bold tracking-tight">
+          Sprawdź się
+        </h2>
+        <p className="mt-1 max-w-[62ch] text-ink-2">
+          {`${countOf(lesson.questions, ["pytanie", "pytania", "pytań"])} na osobnej stronie. Treści lekcji tam nie ma, więc odpowiadasz z pamięci. Po teście lekcja będzie oznaczona jako ukończona.`}
+          {lastAttempt ? ` Ostatni wynik: ${String(lastAttempt.score)} z ${String(lastAttempt.total)}.` : ""}
+        </p>
+        <Link
+          to="/sciezki/$path/$lesson/test"
+          params={{ path: path.slug, lesson: lesson.slug }}
+          className="mt-4 inline-flex min-h-11 items-center rounded border border-ink bg-ink px-5 font-semibold text-paper"
+        >
+          {lastAttempt ? "Rozwiąż test jeszcze raz" : "Przejdź do testu"}
+        </Link>
+      </section>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-5">
         <button

@@ -28,7 +28,7 @@ The application is in Polish; the project documentation is in English. Learning 
 | **Practice** | Compare 12 broken and fixed examples, inspect their code and explore 30 interactive ARIA patterns with keyboard exercises, live attribute values and a simulated screen reader log. |
 | **Before and after** | Audit a fictional transport operator's website with 20 accessibility problems. Take notes before revealing the fixes and numbered problem markers. |
 | **Simulators** | Explore 11 simulation options in six groups: colour vision, low vision, keyboard, screen reader, narrow screen and page structure. Each explains its limits and provides text alongside the visual effect. |
-| **Learning paths** | Follow five paths with 30 lessons, quizzes and local progress for developers, designers, content authors, testers and the legal minimum for public bodies. |
+| **Learning paths** | Follow five paths with 30 lessons and local progress for developers, designers, content authors, testers and the legal minimum for public bodies. Each lesson has a short test on its own page, without the lesson text, so you answer from memory. Finishing the test marks the lesson done. |
 | **Law** | Read three Polish acts and an EN 301 549 overview, compare provisions with plain-language summaries and use a timeline to explore obligations for your situation. |
 | **Search and glossary** | Search criteria, examples, patterns, provisions, lessons, WCAG 3.0 guidelines and 50 glossary terms. Search ignores Polish diacritics. |
 | **WCAG 3.0** | Explore the draft overview and our mapping of 46 guidelines to WCAG 2.2. The page identifies the draft date and clearly labels the mapping as our interpretation. |

@@ -32,6 +32,7 @@ const routes = [
   "/sciezki",
   "/sciezki/programista",
   "/sciezki/programista/klawiatura-i-fokus",
+  "/sciezki/programista/klawiatura-i-fokus/test",
   "/sciezki/programista/punkty-orientacyjne",
   "/slownik",
   "/szukaj",
