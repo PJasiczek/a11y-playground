@@ -139,9 +139,10 @@ function Wcag3Page() {
           </FilterGroup>
         </div>
 
-        {/* Focusable, so the sideways scroll on narrow screens works from the keyboard (2.1.1). */}
+        {/* Focusable, so the sideways scroll on narrow screens works from the keyboard (2.1.1). Relative, so the
+            sr-only text inside is clipped by the scroll box instead of widening the page. */}
         {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
-        <div role="region" aria-labelledby="mapowanie-caption" tabIndex={0} className="mt-3 overflow-x-auto">
+        <div role="region" aria-labelledby="mapowanie-caption" tabIndex={0} className="relative mt-3 overflow-x-auto">
           <table className="w-full min-w-2xl border-collapse text-[0.9375rem]">
             <caption id="mapowanie-caption" className="sr-only">
               Wytyczne WCAG 3.0 i odpowiadające im kryteria WCAG 2.2

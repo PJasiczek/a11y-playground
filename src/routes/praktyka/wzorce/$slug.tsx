@@ -190,7 +190,7 @@ function PatternPage() {
           </details>
         </div>
 
-        <div className="grid min-w-0 gap-6">
+        <div className="grid min-w-0 grid-cols-1 gap-6">
           <PatternLog
             lines={lines}
             onClear={() => {

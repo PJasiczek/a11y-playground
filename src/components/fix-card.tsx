@@ -14,7 +14,7 @@ export type FixCardData = {
 /** The card grid shared by /praktyka and the home page. */
 export function FixCards({ children }: { children: ReactNode }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{children}</ul>
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{children}</ul>
   );
 }
 
